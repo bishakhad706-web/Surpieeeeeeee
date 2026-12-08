@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>surpieee for uuuuu 💙</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:Georgia,serif;
+  text-align:center;
+  color:#416b8b;
+  background:linear-gradient(180deg,#dff3ff,#f5fbff,#e5f5ff);
+  overflow-x:hidden;
+}
+
+header {
+  padding:65px 18px 45px;
+  background:linear-gradient(135deg,#b9e3ff,#e8f7ff);
+  border-radius:0 0 40px 40px;
+}
+
+h1 { font-size:34px; }
+h2 { color:#5599c8; }
+
+section {
+  background:#ffffffd9;
+  width:90%;
+  max-width:470px;
+  margin:23px auto;
+  padding:25px 18px;
+  border:1px solid #cceaff;
+  border-radius:25px;
+  box-shadow:0 6px 20px #8fc9ed30;
+  position:relative;
+  z-index:1;
+}
+
+p { line-height:1.8; }
+
+button {
+  background:#78bce8;
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:13px 22px;
+  margin:7px;
+  font-size:15px;
+  cursor:pointer;
+}
+
+button:active { transform:scale(.96); }
+
+.letter {
+  display:none;
+  background:#edf8ff;
+  padding:20px;
+  border-radius:18px;
+  text-align:left;
+  line-height:1.9;
+}
+
+#surprise { display:none; }
+
+.heart {
+  position:fixed;
+  bottom:-30px;
+  pointer-events:none;
+  animation:float 7s linear forwards;
+  z-index:5;
+}
+
+@keyframes float {
+  to {
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+footer { padding:30px; }
+
+input {
+  border:1px solid #b9def5;
+  border-radius:25px;
+  padding:12px;
+  width:85%;
+  max-width:300px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div style="font-size:42px">🩵 ☁️ 🎀</div>
+  <h1>surpieee for uuuuu</h1>
+  <h2>For my Biriyani 💙</h2>
+  <p>A tiny corner of the internet made just for you.</p>
+
+  <button onclick="document.getElementById('surprise').scrollIntoView({behavior:'smooth'})">
+    Open your surprise 🎁
+  </button>
+</header>
+
+<section>
+  <h2>Hiiii Biriyani! 🧸</h2>
+  <p>
+    Someone made this little website with lots of
+    love and a tiny bit of craziness.
+    I hope it makes you smile today.
+  </p>
+  <div style="font-size:35px">🩵 🌷 ☁️</div>
+</section>
+
+<section>
+  <h2>💌 A little letter</h2>
+  <p>There are some things I want you to know...</p>
+
+  <button onclick="openLetter()">Read my letter 💙</button>
+
+  <div class="letter" id="letter">
+    <h3>Dear Biriyani, 🩵</h3>
+
+    <p>
+      I don't always know how to express everything
+      I feel, so I made this little website for you.
+    </p>
+
+    <p>
+      You are a special part of my life, and the little
+      moments we share mean more to me than words
+      can explain.
+    </p>
+
+    <p>
+      I hope we keep making beautiful memories,
+      laughing at silly things and understanding
+      each other better every day.
+    </p>
+
+    <p>
+      Whenever you see this page, remember that
+      someone is wishing you happiness and smiles.
+    </p>
+
+    <h3>With lots of love, 💙</h3>
+  </div>
+</section>
+
+<section id="surprise">
+  <h2>🎁 Your little surprise!</h2>
+  <p>Ready for something cute?</p>
+
+  <button onclick="showSurprise()">TAP ME!! 🩵</button>
+
+  <div id="surpriseMessage" style="display:none">
+    <h2>YOU ARE SPECIAL! 💙</h2>
+    <p>
+      If I could gift you one thing,
+      it would be a day full of happiness
+      and a million reasons to smile.
+    </p>
+    <div style="font-size:38px">☁️ 🩵 🎀</div>
+  </div>
+</section>
+
+<section>
+  <h2>🧸 A tiny quiz!</h2>
+  <p>What is this website made with?</p>
+
+  <button onclick="answer(true)">Love and effort 💙</button>
+  <button onclick="answer(false)">Magic potatoes 🥔</button>
+
+  <p id="quizResult"></p>
+</section>
+
+<section>
+  <h2>⏳ Our countdown</h2>
+  <p>Counting down to a special day! 🩵</p>
+  <div id="countdown" style="font-size:23px;line-height:1.8">
+    Loading...
+  </div>
+</section>
+
+<footer>
+  <h2>surpieee for uuuuu 💙</h2>
+  <p>Made with love, just for Biriyani.</p>
+  ☁️ 🩵 🎀
+</footer>
+
+<script>
+
+function openLetter() {
+  const letter = document.getElementById("letter");
+  letter.style.display =
+    letter.style.display === "block" ? "none" : "block";
+}
+
+function showSurprise() {
+  document.getElementById("surpriseMessage").style.display = "block";
+}
+
+function answer(correct) {
+  document.getElementById("quizResult").innerHTML =
+    correct
+    ? "CORRECTTT! You guessed it! 🩵"
+    : "Hehe, try again! 🎀";
+}
+
+// Floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["💙","🩵","♡","💕","☁️"][
+    Math.floor(Math.random()*5)
+  ];
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (16 + Math.random()*18) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(),7000);
+},650);
+
+// Change this date to your special date
+const specialDate = new Date("2027-01-01T00:00:00");
+
+function updateCountdown() {
+  const diff = specialDate - new Date();
+  const el = document.getElementById("countdown");
+
+  if (diff <= 0) {
+    el.innerHTML = "THE SPECIAL DAY IS HERE! 💙";
+    return;
+  }
+
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+
+  el.innerHTML =
+    days + " Days<br>" +
+    hours + " Hours<br>" +
+    mins + " Minutes<br>" +
+    secs + " Seconds";
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+</script>
+</body>
+  </html>
+  
